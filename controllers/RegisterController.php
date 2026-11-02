@@ -66,7 +66,7 @@ class RegisterController
             if (!$user)
             {
                 // TODO: sanitize and verify every user field
-                $user_data['password'] = md5($user_data['password']);
+                $user_data['password'] = password_hash($user_data['password'], PASSWORD_DEFAULT);
                 $this->user->save($user_data);
             }
             else
