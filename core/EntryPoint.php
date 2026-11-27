@@ -34,6 +34,14 @@ class EntryPoint
     {
         // retrieve the routes
         $all_routes = $this->routes->getRoutes();
+        $authentication = $this->routes->getAuthentication();
+
+        if(isset($all_routes[$this->route]['login']) && ($all_routes[$this->route]['login'] == true) && !$authentication->isLoggedIn())
+        {
+            $error_message = 'Login to view this page';
+            header('Location: /login/error_message=' . $error_message);
+            exit;
+        }
         
         // retrieve the controller and action
         $controller = $all_routes[$this->route][$this->method]['controller'];

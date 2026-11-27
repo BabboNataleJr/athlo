@@ -3,23 +3,28 @@ namespace Core;
 
 class AthloRoutes
 {
+
+    private $exerciseTable;
+    private $authorTable;
+    private $authentication;
+
     public function __construct()
     {
-        // Constructor logic here
+        // retrieve the connection
+        $pdo = \Config\DatabaseConnection::getConnection();
+        // build the database tables
+        $this->exerciseTable = new \Config\DatabaseTable($pdo, 'esercizio', 'id');
+        $this->authorTable = new \Config\DatabaseTable($pdo, 'utente', 'id');
+        // get the authenticator
+        $this->authentication = new \Core\Authentication($this->authorTable, 'email', 'password');
     }
 
     public function getRoutes()
     {
-        // get the Database Connection
-        $pdo = \Config\DatabaseConnection::getConnection();
-        
-        // retrieve the database tables
-        $exerciseTable = new \Config\DatabaseTable($pdo, 'esercizio', 'id');
-        $authorTable = new \Config\DatabaseTable($pdo, 'utente', 'id');
-
         // load the controllers
-        $exerciseController = new \Controllers\ExerciseController($exerciseTable);
-        $registerController = new \Controllers\RegisterController($authorTable);
+        $exerciseController = new \Controllers\ExerciseController($this->exerciseTable);
+        $registerController = new \Controllers\RegisterController($this->authorTable);
+        $loginController = new \Controllers\LoginController($this->authorTable);
 
         return [
             '' => [
@@ -49,6 +54,7 @@ class AthloRoutes
                     'controller' => $exerciseController,
                     'action'     => 'saveEdit'
                 ],
+                'logn' => 'true',
             ],
             'exercise/create' => [
                 'GET'=> [
@@ -59,24 +65,27 @@ class AthloRoutes
                     'controller' => $exerciseController,
                     'action'     => 'saveCreate',
                 ],
+                'login' => 'true',
             ],
             'exercise/delete' => [
                 'POST' => [
                     'controller' => $exerciseController,
                     'action'     => 'deleteExercise',
-                ]
+                ],
+                'login' => 'true',
             ],
-            // REGISTERCONTROLLER
+            // LOGINCONTROLLER
             'user/login' => [
                 'GET' => [
-                    'controller' => $registerController,
+                    'controller' => $loginController,
                     'action'     => 'showLogin',
                 ],
                 'POST' => [
-                    'controller' => $registerController,
+                    'controller' => $loginController,
                     'action'     => 'checkLogin',
                 ],
             ],
+            // REGISTERCONTROLLER
             'user/create' => [
                 'GET' => [
                     'controller' => $registerController,
@@ -94,5 +103,10 @@ class AthloRoutes
                 ],
             ],
         ];
+    }
+
+    public function getAuthentication()
+    {
+        return $this->authentication;
     }
 }
