@@ -39,7 +39,7 @@ class EntryPoint
         if(isset($all_routes[$this->route]['login']) && ($all_routes[$this->route]['login'] == true) && !$authentication->isLoggedIn())
         {
             $error_message = 'Login to view this page';
-            header('Location: /login/error_message=' . $error_message);
+            header('Location: /login?error_message=' . $error_message);
             exit;
         }
         
