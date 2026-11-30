@@ -54,7 +54,7 @@ class AthloRoutes
                     'controller' => $exerciseController,
                     'action'     => 'saveEdit'
                 ],
-                'logn' => 'true',
+                'login' => 'true',
             ],
             'exercise/create' => [
                 'GET'=> [

@@ -24,7 +24,7 @@ class Authentication
             exit;
         }
 
-        $utente = $this->utente->findByValue($this->usernameColumn, $user['email']);
+        $utente = $this->utente->findByValue($user['email'], $this->usernameColumn);
 
         if (!empty($utente) && password_verify($this->passwordColumn, $user['password']))
         {
