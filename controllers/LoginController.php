@@ -4,11 +4,11 @@ namespace Controllers;
 
 class LoginController
 {
-    private $user;
+    private $authentication;
     
-    public function __construct(\Config\DatabaseTable $author)
+    public function __construct($authentication)
     {
-        $this->user = $author;
+        $this->authentication = $authentication;
     }
 
     public function showLogin()
@@ -66,6 +66,9 @@ class LoginController
                 exit;
             }
 
+            $error_message = 'Something went wrong. Please, try again.';
+            header('Location: /user/login?error_message=' . $error_message);
+            exit;
         }
         else
         {

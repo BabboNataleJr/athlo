@@ -24,7 +24,7 @@ class AthloRoutes
         // load the controllers
         $exerciseController = new \Controllers\ExerciseController($this->exerciseTable);
         $registerController = new \Controllers\RegisterController($this->authorTable);
-        $loginController = new \Controllers\LoginController($this->authorTable);
+        $loginController = new \Controllers\LoginController($this->authentication);
 
         return [
             '' => [
