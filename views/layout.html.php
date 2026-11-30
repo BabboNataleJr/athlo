@@ -25,6 +25,20 @@
                         <li><a href="/about">About</a></li>
                         <li><a href="/exercises/list">Exercises</a></li>
                         <li><a href="/user/login">Login</a></li>
+                        <?php 
+                            if ($loggedIn) 
+                            {
+                                ?>
+                                <li><a href="/user/logout">Log out</a></li>
+                                <?php 
+                            }
+                            else
+                            {
+                                ?>
+                                <li><a href="/user/login">Log in</a></li>
+                                <?php
+                            }
+                        ?>
                     </ul>
                 </nav>
             </div>

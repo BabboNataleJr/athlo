@@ -62,6 +62,10 @@ class EntryPoint
             $output = $this->render($page['template']);
         }
 
-        include __DIR__ . '/../views/layout.html.php';
+        echo $this->render('layout.html.php', [
+            'loggedIn' => $authentication->isLoggedIn(),
+            'output' => $output,
+            'title' => $title,
+        ]);
     }
 }

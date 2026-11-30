@@ -77,4 +77,12 @@ class LoginController
             exit;
         }
     }
+
+    public function logout()
+    {
+        // delete all values in the $_SESSION
+        unset($_SESSION);
+
+        header('Location: /?message="You have been logged out."' );
+    }
 }
