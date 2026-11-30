@@ -15,15 +15,23 @@ class Authentication
         $this->passwordColumn = $passwordColumn;
     }
 
-    public function login($username, $password) 
+    public function login($user)
     {
-        $utente = $this->utente->findByValue($this->usernameColumn, $username);
+        if (empty($user)) 
+        {
+            $error_message = sprintf('No valid data to process.');
+            header('Location: /login?error_message=' . rawurlencode($error_message));
+            exit;
+        }
 
-        if (!empty($utente) && password_verify($this->passwordColumn, $password))
+        $utente = $this->utente->findByValue($this->usernameColumn, $user['email']);
+
+        if (!empty($utente) && password_verify($this->passwordColumn, $user['password']))
         {
             session_regenerate_id(true);
-            $_SESSION['username'] = $username;
-            $_SESSION['password'] = $utente[$this->passwordColumn];
+            $_SESSION['user']['username'] = $user['email'];
+            $_SESSION['user']['password'] = $utente[$this->passwordColumn];
+            return true;
         }
         else 
         {

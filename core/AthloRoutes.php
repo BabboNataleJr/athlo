@@ -82,7 +82,7 @@ class AthloRoutes
                 ],
                 'POST' => [
                     'controller' => $loginController,
-                    'action'     => 'checkLogin',
+                    'action'     => 'processLogin',
                 ],
             ],
             // REGISTERCONTROLLER
