@@ -36,11 +36,6 @@ class EntryPoint
         $all_routes = $this->routes->getRoutes();
         $authentication = $this->routes->getAuthentication();
 
-        // die(var_dump($all_routes[$this->route]['login']));
-        // die('<pre>' . print_r($all_routes[$this->route]['login'], true) . '</pre>');
-        // die('<pre>' . print_r($this->route, true) . '</pre>');
-        // die('<pre>' . print_r($all_routes, true) . '</pre>');
-
         if(isset($all_routes[$this->route]['login']) && ($all_routes[$this->route]['login'] == true) && !$authentication->isLoggedIn())
         {
             $error_message = 'Login to view this page';

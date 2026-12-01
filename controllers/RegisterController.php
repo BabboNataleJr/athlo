@@ -36,6 +36,20 @@ class RegisterController
         {
             $user_data = $_POST['user'];
 
+            if (empty($user_data['email']))
+            {
+                $error_message = 'Email is empty. Please, fill it in.';
+                header('Location: /user/create?error_message=' . $error_message);
+                exit;
+            }
+
+            if(empty($user_data['password']))
+            {
+                $error_message = 'Password is empty. Please, fill it in.';
+                header('Location: /user/create?error_message=' . $error_message);
+                exit;
+            }
+
             $user = $this->user->findByValue($user_data['email'], 'email');
 
             if (!$user)

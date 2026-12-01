@@ -85,6 +85,12 @@ class AthloRoutes
                     'action'     => 'processLogin',
                 ],
             ],
+            'user/logout' => [
+                'GET' => [
+                    'controller' => $loginController,
+                    'action' => 'logout',
+                ]
+            ],
             // REGISTERCONTROLLER
             'user/create' => [
                 'GET' => [

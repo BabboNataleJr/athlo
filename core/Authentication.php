@@ -13,6 +13,8 @@ class Authentication
         $this->utente = $utente;
         $this->usernameColumn = $usernameColumn;
         $this->passwordColumn = $passwordColumn;
+
+        session_start();
     }
 
     public function login($user)
@@ -26,7 +28,7 @@ class Authentication
 
         $utente = $this->utente->findByValue($user['email'], $this->usernameColumn);
 
-        if (!empty($utente) && password_verify($this->passwordColumn, $user['password']))
+        if (!empty($utente) && password_verify($user['password'], $utente[$this->passwordColumn]))
         {
             session_regenerate_id(true);
             $_SESSION['user']['username'] = $user['email'];
@@ -41,14 +43,14 @@ class Authentication
 
     public function isLoggedIn()
     {
-        if (empty($_SESSION['username'])) 
+        if (empty($_SESSION['user']['username'])) 
         {
             return false;
         }
 
-        $utente = $this->utente->findByValue($this->usernameColumn, $_SESSION['username']);
+        $utente = $this->utente->findByValue($_SESSION['user']['username'], $this->usernameColumn);
 
-        if (empty($utente) && $utente[$this->passwordColumn] == $_SESSION['password'])
+        if (!empty($utente) && $utente[$this->passwordColumn] == $_SESSION['user']['password'])
         {
             return true;
         }
