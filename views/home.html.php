@@ -33,18 +33,25 @@
                     </p>
                 </div>
             </div>
-            <div class="athlo-exercise__bottom">
-                <div class="athlo-exercise__modify">
-                    <a href="/exercise/edit?id=<?php echo htmlspecialchars($exercise['id'], ENT_QUOTES, 'UTF-8'); ?>">Edit</a>
+            <?php 
+            if ($user_id == $exercise['utente_id'])
+            {
+            ?>
+                <div class="athlo-exercise__bottom">
+                    <div class="athlo-exercise__modify">
+                        <a href="/exercise/edit?id=<?php echo htmlspecialchars($exercise['id'], ENT_QUOTES, 'UTF-8'); ?>">Edit</a>
+                    </div>
+                    <div class="athlo-exercise__remove">
+                        <form method="POST"
+                            action="/exercise/delete">
+                            <input type="hidden" name="exercise[id]" value="<?php echo htmlspecialchars($exercise['id'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </div>
                 </div>
-                <div class="athlo-exercise__remove">
-                    <form method="POST"
-                        action="/exercise/delete">
-                        <input type="hidden" name="exercise[id]" value="<?php echo htmlspecialchars($exercise['id'], ENT_QUOTES, 'UTF-8'); ?>">
-                        <button type="submit">Delete</button>
-                    </form>
-                </div>
-            </div>
+            <?php 
+            } 
+            ?>
         </div>
     
         <?php }

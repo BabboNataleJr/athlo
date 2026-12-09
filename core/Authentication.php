@@ -57,4 +57,17 @@ class Authentication
         
         return false;
     }
+
+    public function getUser()
+    {
+        if ($this->isLoggedIn())
+        {
+            $user = $this->utente->findByValue($_SESSION['user']['username'], 'email');
+            return $user;
+        }
+        else
+        {
+            return false;
+        }
+    }
 }

@@ -22,7 +22,7 @@ class AthloRoutes
     public function getRoutes()
     {
         // load the controllers
-        $exerciseController = new \Controllers\ExerciseController($this->exerciseTable);
+        $exerciseController = new \Controllers\ExerciseController($this->exerciseTable, $this->authorTable, $this->authentication);
         $registerController = new \Controllers\RegisterController($this->authorTable);
         $loginController = new \Controllers\LoginController($this->authentication);
 

@@ -6,17 +6,23 @@ class ExerciseController
 
     private $exercise;
 
-    // private $author;
+    private $author;
 
-    public function __construct($exercise)
+    private $authentication;
+
+    public function __construct($exercise, $author, $authentication)
     {
-        // $this->author = $author ?? [];
+        $this->author = $author;
         $this->exercise = $exercise;
+        $this->authentication = $authentication;
     }
 
     public function home()
     {
         $exercises = $this->exercise->findAllExercises();
+
+        $user = $this->authentication->getUser();
+
         // return the $page variable(s)
         $page = [
             'title' => 'Home Page',
@@ -24,6 +30,7 @@ class ExerciseController
             'variables' => [
                 // 'message' => 'Welcome to Athlo!',
                 'exercises' => $exercises ?? [],
+                'user_id' => $user['id'] ?? null,
             ],
         ];
 
@@ -34,12 +41,15 @@ class ExerciseController
     {
         $exercises = $this->exercise->findAllExercises();
 
+        $user = $this->authentication->getUser();
+
         $page = [
             'title' => 'All exercise',
             'template' => 'exercises.html',
             'variables' => [
                 'message' => '',
                 'exercises' => $exercises ?? [],
+                'user_id' => $user['id'] ?? null,
             ],
         ];
 
@@ -65,12 +75,15 @@ class ExerciseController
         {
             $exeId = $_GET['id'];
             $exercise = $this->exercise->findByValue($exeId);
+
+            $utente_connesso = $this->authentication->getUser();
             
             $page = [
                 'title' => 'Edit the exercise',
                 'template' => 'edit.html',
                 'variables' => [
                     'exercise' => $exercise,
+                    'user_id' => $utente_connesso,
                 ],
             ];
         }
@@ -87,16 +100,20 @@ class ExerciseController
             // check if an exercise does really exists
             $exercise = $this->exercise->findByValue($exercise_data['id']);
 
+            $user = $this->authentication->getUser();
+
             // if exists 
             if ($exercise)
             {
+                $exercise['utente_id'] = $user['id'];
                 // update it
                 $this->exercise->update($exercise_data);
             }
             else
             {
+                $exercise_data['utente_id'] = $user['id'];
                 // otherwise save a new exercise(? to be thought on better)
-                $this->exercise->save($exercise);
+                $this->exercise->save($exercise_data);
             }
 
             header('Location: /');
@@ -119,9 +136,12 @@ class ExerciseController
 
     public function saveCreate()
     {
+        $user = $this->authentication->getUser();
+
         if (isset($_POST['exercise']))
         {
             $exercise = $_POST['exercise'];
+            $exercise['utente_id'] = $user['id'];
 
             // todo: check that everything is filled and ready/safe to be saved
             if ($exercise)
