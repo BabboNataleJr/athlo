@@ -44,8 +44,8 @@ class EntryPoint
         }
         
         // retrieve the controller and action
-        $controller = $all_routes[$this->route][$this->method]['controller'];
-        $action = $all_routes[$this->route][$this->method]['action'];
+        $controller = $all_routes[$this->route][$this->method]['controller'] ?? $all_routes['']['GET']['controller'];
+        $action = $all_routes[$this->route][$this->method]['action'] ?? $all_routes['']['GET']['action'];
 
         $page = $controller->$action();
 

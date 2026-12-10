@@ -83,7 +83,7 @@ class ExerciseController
                 'template' => 'edit.html',
                 'variables' => [
                     'exercise' => $exercise,
-                    'user_id' => $utente_connesso,
+                    'user_id' => $utente_connesso['id'],
                 ],
             ];
         }
